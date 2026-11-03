@@ -15,6 +15,50 @@ Check my publications at my <a href='https://scholar.google.com/citations?hl=en&
 
 ---
 
+* **[CSET @ IEEE ACSAC '26]** Himadri Chowdhury, Ahmed Hatem, <u>Joseph Khoury</u>. **"MTPkgScan: A Metamorphic Testing Framework for Package Malware Scanners"**. *Cyber Security Experimentation and Test Workshop (CSET), Annual Computer Security Applications Conference (ACSAC) 2026* (accepted).
+
+<br>
+
+* **[AISec @ ACM CCS '26 ]** Himadri Chowdhury, Ahmed Hatem, <u>Joseph Khoury</u>. **"PkgScanArena: Benchmarking LLM-Based Package Scanners against Indirect Prompt Injection"**. *ACM Workshop on Artificial Intelligence and Security (AISec), ACM Conference on Computer and Communications Security (CCS) 2026* (accepted).
+
+<br>
+
+* **[RAID '26]** Anthony Nasry Massaad, Aleksandar Avdalović, Peyton Andras, <u>Joseph Khoury</u>, Elias Bou-Harb. **"CANDLe: Discerning Deep Learning Methods for CAN Bus Intrusion Detection via a Reproducible and Extensible Benchmarking Framework"**. *International Symposium on Research in Attacks, Intrusions and Defenses (RAID) 2026*.
+
+<br>
+
+* **[RoSE '26]** Nabila Fairuz, Juliana Freitas, <u>Joseph Khoury</u>, Sayak Saha Roy, Felipe Fronchetti. **"How Safe Is ROS? Investigating Cybersecurity Fixes in ROS Packages"**. *International Workshop on Robotics Software Engineering (RoSE) 2026*. Extended abstract.
+
+<br>
+
+* **[IEEE ICC '26]** Anthony Nasry Massaad, Aleksandar Avdalovic, Peyton Andras, <u>Joseph Khoury</u>, Elias Bou-Harb. **"Beyond Arbitrary Thresholds: Conformal Prediction for Trustworthy CAN Bus Intrusion Detection"**. *IEEE International Conference on Communications (ICC) 2026*.
+
+<br>
+
+* **[IEEE NOMS '26]** Aleksandar Avdalovic, <u>Joseph Khoury</u>, Elias Bou-Harb. **"GRACE-ICS: Graph-Aware Conformal Intervals for Industrial Operations Assurance"**. *IEEE Network Operations and Management Symposium (NOMS) 2026*.
+
+<br>
+
+* **[EACL Findings '26]** Đorđe Klisura, <u>Joseph Khoury</u>, Ashish Kundu, Ram Krishnan, Anthony Rios. **"Role-Conditioned Refusals: Evaluating Access Control Reasoning in Large Language Models"**. *Findings of the Association for Computational Linguistics: EACL 2026*.
+
+<br>
+
+* **[CSET '25 / ACSAC Workshops]** Bassel Succar, <u>Joseph Khoury</u>, Antonia Affinito, Elias Bou-Harb. **"MudHunter: Internet-Scale DNS Cache Snooping for Cyber Threat Intelligence"**. *Cyber Security Experimentation and Test (CSET), Annual Computer Security Applications Conference Workshops (ACSAC Workshops) 2025*.
+
+<br>
+
+* **[IEEE/IFIP NOMS '25]** Aleksandar Avdalovic, <u>Joseph Khoury</u>, Ahmad F. Taha, Elias Bou-Harb. **"Enhancing Network Security Management in Water Systems using FM-based Attack Attribution"**. *IEEE/IFIP Network Operations and Management Symposium (NOMS) 2025*.
+
+<br>
+
+* **[IEEE TDSC '25]** Sadegh Torabi, Dorde Klisura, <u>Joseph Khoury</u>, Elias Bou-Harb, Chadi Assi, Mourad Debbabi. **"Internet-Wide Analysis, Characterization, and Family Attribution of IoT Malware: A Comprehensive Longitudinal Study"**. *IEEE Transactions on Dependable and Secure Computing (TDSC) 2025*.
+
+<br>
+
+* **[IEEE IoT Mag '25]** <u>Joseph Khoury</u>, Christelle Nader, Morteza Safaei Pour, Elias Bou-Harb. **"An Internet-Scale Data-Driven Approach for Exploring Cyber Threats Amid Global Conflicts"**. *IEEE Internet of Things (IoT) Magazine 2025*.
+
+<br>
+
 * **[IEEE S&P '24 (Oakland)]** <u>Joseph Khoury</u>, Dorde Klisura, Hadi Zanddizari, Gonzalo De La Torre Parra, Peyman Najafirad, Elias Bou-Harb. **"Jbeil: Temporal Graph-Based Inductive Learning to Infer Lateral Movement in Evolving Enterprise Networks"**. *IEEE Symposium on Security and Privacy (Oakland) 2024*.
 
 <br>
