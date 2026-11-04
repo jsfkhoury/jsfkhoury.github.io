@@ -15,11 +15,7 @@ Check my publications at my <a href='https://scholar.google.com/citations?hl=en&
 
 ---
 
-* **[CSET @ IEEE ACSAC '26]** Himadri Chowdhury, Ahmed Hatem, <u>Joseph Khoury</u>. **"MTPkgScan: A Metamorphic Testing Framework for Package Malware Scanners"**. *Cyber Security Experimentation and Test Workshop (CSET), Annual Computer Security Applications Conference (ACSAC) 2026* (accepted).
-
-<br>
-
-* **[AISec @ ACM CCS '26 ]** Himadri Chowdhury, Ahmed Hatem, <u>Joseph Khoury</u>. **"PkgScanArena: Benchmarking LLM-Based Package Scanners against Indirect Prompt Injection"**. *ACM Workshop on Artificial Intelligence and Security (AISec), ACM Conference on Computer and Communications Security (CCS) 2026* (accepted).
+* **[IEEE TNSM '26]** Aleksandar Avdalović, <u>Joseph Khoury</u>, Ibrahem AlJabea, Mustafa Hajij, Elias Bou-Harb. **"Beyond Flat Models: Preserving ICS Topology using Combinatorial Complexes for Hierarchy-Aware Intrusion Detection"**. *IEEE Transactions on Network and Service Management (TNSM) 2026*.
 
 <br>
 
