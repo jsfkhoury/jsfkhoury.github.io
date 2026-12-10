@@ -1,0 +1,11 @@
+{
+  "name": "jsfkhoury-github-io",
+  "private": true,
+  "description": "Build tooling only. The site itself is built by Hugo.",
+  "scripts": {
+    "obfuscate": "node scripts/obfuscate.mjs"
+  },
+  "devDependencies": {
+    "javascript-obfuscator": "^5.12.0"
+  }
+}

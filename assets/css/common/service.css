@@ -1,0 +1,28 @@
+.service-page h3 {
+    padding-block-start: 1.15rem;
+    font: 600 1.1875rem/1.4 Georgia, "Times New Roman", serif;
+    scroll-margin-top: 6rem;
+}
+
+.service-page p + h3 {
+    border-block-start: 1px solid var(--tertiary);
+}
+
+.service-page h3 + p {
+    margin-block: 0.3rem 0;
+    padding-block-end: 1.15rem;
+    color: var(--secondary);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+}
+
+.service-page a {
+    color: var(--content);
+    text-decoration: underline;
+    text-decoration-color: var(--navy-mid);
+    text-underline-offset: 0.18em;
+}
+
+.service-page a:is(:hover, :focus-visible) {
+    text-decoration-color: currentColor;
+}

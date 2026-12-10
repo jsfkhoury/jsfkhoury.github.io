@@ -1,0 +1,24 @@
+{{- $hasScene := or site.Params.enableDuckDuel site.Params.enableF16Flyover }}
+<section class="research-topics" aria-labelledby="topics-heading" data-flip-loop="turn">
+    <div class="topics-heading-row"{{ if $hasScene }} data-scene-slot{{ end }}>
+        {{- if and site.Params.enableDuckDuel site.Params.enableF16Flyover }}
+        <template data-scene-later>{{ partial "duck-duel.html" . }}</template>
+        {{- else if site.Params.enableDuckDuel }}{{ partial "duck-duel.html" . }}{{ end }}
+        {{- if site.Params.enableF16Flyover }}{{ partial "f16-flyover.html" . }}{{ end }}
+        <h2 id="topics-heading">Research</h2>
+    </div>
+    {{- if $hasScene }}
+    {{- /* The production build writes obfuscated copies to js/dist (npm run obfuscate); they are already
+       compact, and Hugo's minifier would only break them. Otherwise use the readable source. */ -}}
+{{- $selector := resources.Get "js/dist/research-scene.js" -}}
+{{- if not $selector }}{{ $selector = resources.Get "js/research-scene.js" | minify }}{{ end -}}
+{{- $selector = $selector | fingerprint }}
+    <script async src="{{ $selector.RelPermalink }}" integrity="{{ $selector.Data.Integrity }}"></script>
+    {{- end }}
+    <ul class="topics-list" role="list" data-flip-source>
+        {{- range slice "Internet Measurement" "Cybersecurity" "Artificial Intelligence" "Network Security" "Agentic Security" "Software Supply Chain Security" }}
+        <li>{{ . }}</li>
+        {{- end }}
+    </ul>
+    <div class="topics-display" aria-hidden="true" data-flip-display hidden></div>
+</section>

@@ -1,0 +1,17 @@
+{{ define "main" }}
+<article class="teaching-page">
+    <header>
+        <h1 id="teaching">{{ .Title }}</h1>
+        {{ .Content }}
+    </header>
+    {{ $institution := .Params.institution }}
+    {{ range .Params.courses }}
+        <section class="teaching-course">
+            <h2 class="teaching-code" id="{{ .code | anchorize }}">{{ .code }}</h2>
+            <h3 class="teaching-name">{{ .title }}</h3>
+            <p class="teaching-sessions">{{ $institution }} · Session: {{ range $i, $session := .sessions }}{{ if $i }}, {{ end }}{{ $session.term }} {{ $session.year }}{{ end }}</p>
+            <p class="teaching-description">{{ .description }}</p>
+        </section>
+    {{ end }}
+</article>
+{{ end }}

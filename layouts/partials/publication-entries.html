@@ -1,0 +1,25 @@
+{{- /* Reformat the existing single-line citations without rewriting the bibliography.
+       Omit the bracketed label; retain authors, title, venue, punctuation and any note. */ -}}
+{{- $citation := `<li>(?:<strong>\[[^<]*\]</strong>\s+)?(.+?)\s+<strong>(?:&ldquo;|“|")(.+?)(?:&rdquo;|”|")</strong>\.\s+<em>(.+?)</em>(\.?)\s*(.*?)</li>` -}}
+{{- $entry := `<li><h4 class="publication-title">${2}</h4>
+<p class="publication-authors">${1}</p>
+<p class="publication-venue"><em>${3}</em>${4}</p>${5}</li>` -}}
+{{- $content := replaceRE $citation $entry . -}}
+{{- /* Give each citation a list boundary, even if Markdown put several in one list. */ -}}
+{{- $content = replaceRE `</li>\s*<li>(<h4 class="publication-title">)` `</li></ul><ul><li>${1}` $content -}}
+{{- $parts := split $content "<ul>" -}}
+{{- $result := slice (index $parts 0) -}}
+{{- $previous := "" -}}
+{{- range after 1 $parts -}}
+    {{- $firstItem := index (split . "</li>") 0 -}}
+    {{- with findRESubmatch `<p class="publication-venue"><em>[^<]*\b([0-9]{4})</em>` $firstItem 1 -}}
+        {{- $year := index (index . 0) 1 -}}
+        {{- if ne $year $previous -}}
+            {{- $result = $result | append (printf `<h3 class="publication-year" id="publications-%s">%s</h3>` $year $year) -}}
+            {{- $previous = $year -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $result = $result | append "<ul>" . -}}
+{{- end -}}
+{{- /* Between headings, join the single-citation lists into one list per year. */ -}}
+{{- return (replaceRE `</ul>\s*(?:<br\s*/?>\s*)?<ul>(\s*<li><h4 class="publication-title">)` `${1}` (delimit $result "") | safeHTML) -}}

@@ -33,18 +33,44 @@
         d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 0 1-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 0 1 4.82 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.49h8.1l2.44-7.51A.42.42 0 0 1 18.6 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.51L23 13.45a.84.84 0 0 1-.35.94z">
     </path>
 </svg>
+{{- else if (eq $icon_name "education") -}}
+<svg viewBox="0 0 20 20" fill="none">
+    <rect x="1.5" y="2.5" width="17" height="13" rx="1.75" fill="#ebf1f9" stroke="#346cb8" stroke-width="1.5"/>
+    <path d="M4.5 6.5h11m-11 3h5" stroke="#346cb8" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="m12.4 13.5-1.1 5.3 2.2-1 1.4 1.7 1.1-5.3" fill="#346cb8"/>
+    <circle cx="14.4" cy="12.8" r="3" fill="#9fbbe0" stroke="#346cb8" stroke-width="1.3"/>
+</svg>
+{{- else if (eq $icon_name "publications") -}}
+<svg viewBox="0 0 20 20" fill="none">
+    <path d="M1 4.5c3-.5 6 .1 9 2 3-1.9 6-2.5 9-2v12c-3-.4-6.1.1-9 2-2.9-1.9-6-2.4-9-2z" fill="#305b87"/>
+    <path d="M2.5 2c2.4-.2 4.7.5 6.8 2.1v11.2c-2.2-1.4-4.4-1.9-6.8-1.8z" fill="#80acd2"/>
+    <path d="M17.5 2c-2.4-.2-4.7.5-6.8 2.1v11.2c2.2-1.4 4.4-1.9 6.8-1.8z" fill="#d1e5f4"/>
+    <path d="M14 2.5v5.1l1.2-1 1.2.6V2.1z" fill="#4579a8"/>
+</svg>
+{{- else if (eq $icon_name "teaching") -}}
+<svg viewBox="0 0 20 20" fill="none">
+    <path d="M7.5 2.5h11v10h-8" fill="#d2eae4" stroke="#367f78" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M11 5.5h4.5" stroke="#58a298" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="4.3" cy="6.8" r="2.5" fill="#23655f"/>
+    <path d="M1.3 18v-4.8c0-1.7 1.3-3 3-3 1.3 0 2.3.6 3.3 1.3l4.8-3.8 1.4 1.7-5.5 4.7c-.4.4-.9.4-1.4.2l-.8-.4V18z" fill="#23655f"/>
+</svg>
+{{- else if (eq $icon_name "services") -}}
+<svg viewBox="0 0 20 20" fill="none">
+    <g fill="#97543e"><circle cx="10" cy="2.5" r="1.9"/><path d="M5.5 8a4.6 4.6 0 0 1 9 0z"/></g>
+    <g fill="#ba7656" transform="rotate(120 10 10.5)"><circle cx="10" cy="2.5" r="1.9"/><path d="M5.5 8a4.6 4.6 0 0 1 9 0z"/></g>
+    <g fill="#d59a70" transform="rotate(240 10 10.5)"><circle cx="10" cy="2.5" r="1.9"/><path d="M5.5 8a4.6 4.6 0 0 1 9 0z"/></g>
+</svg>
 {{- else if (eq $icon_name "google scholar") -}}
-<svg viewBox="0 0 24 25" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor"
-     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-     <path
-         d="M5.242 13.769L0.5 9.5 12 1l11.5 9-5.242 3.769C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" />
- </svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+    <path fill="#4285f4" d="M256 411.12L0 202.667 256 0z"/>
+    <path fill="#356ac3" d="M256 411.12l256-208.453L256 0z"/>
+    <circle fill="#a0c3ff" cx="256" cy="362.667" r="149.333"/>
+    <path fill="#76a7fa" d="M121.037 298.667c23.968-50.453 75.392-85.334 134.963-85.334s110.995 34.881 134.963 85.334H121.037z"/>
+</svg>
 {{- else if (eq $icon_name "linkedin") -}}
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-    stroke-linecap="round" stroke-linejoin="round">
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-    <rect x="2" y="9" width="4" height="12"></rect>
-    <circle cx="4" cy="4" r="2"></circle>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <rect width="24" height="24" rx="2" fill="#0a66c2"/>
+    <path fill="white" d="M3.55 9h3.56v11.45H3.55zM5.33 3.3a2.06 2.06 0 1 0 0 4.12 2.06 2.06 0 0 0 0-4.12zM9.3 9h3.41v1.56h.05c.47-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27h-3.56V14.9c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.65H9.3z"/>
 </svg>
 {{- else if (eq $icon_name "mastodon") -}}
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -61,9 +87,10 @@
 </svg>
 {{- else if (eq $icon_name "orcid") -}}
 <svg width="24" height="24" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="128" cy="128" r="127" fill="white"/>
     <path fill-rule="evenodd" clip-rule="evenodd"
         d="M128 256C198.7 256 256 198.7 256 128C256 57.3 198.7 0 128 0C57.3 0 0 57.3 0 128C0 198.7 57.3 256 128 256ZM70.9 186.2H86.3V127.5V79.0999H70.9V186.2ZM108.9 79.0999H150.5C190.1 79.0999 207.5 107.4 207.5 132.7C207.5 160.2 186 186.3 150.7 186.3H108.9V79.0999ZM124.3 172.4H148.8C183.7 172.4 191.7 145.9 191.7 132.7C191.7 111.2 178 93 148 93H124.3V172.4ZM78.6 66.8999C84.2 66.8999 88.7 62.2999 88.7 56.7999C88.7 51.2999 84.2 46.7 78.6 46.7C73 46.7 68.5 51.2 68.5 56.7999C68.5 62.2999 73 66.8999 78.6 66.8999Z"
-        fill="currentColor" />
+        fill="#a6ce39" />
 </svg>
 {{- else if (eq $icon_name "paypal") -}}
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"

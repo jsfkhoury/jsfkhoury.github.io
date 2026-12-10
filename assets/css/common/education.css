@@ -1,0 +1,82 @@
+/* Keep section headings below the navigation, even when the menu wraps. */
+body:has(.education-page, .publications-page, .teaching-page, .service-page) > .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+body:has(.education-page, .publications-page, .teaching-page, .service-page) .nav {
+    position: static;
+    box-shadow: none;
+    border-bottom: 1px solid var(--tertiary);
+}
+
+.main:has(> .education-page, > .teaching-page, > .service-page),
+.main.publications-page {
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+.education-page h1,
+.teaching-page h1,
+.service-page h1,
+.publications-page .post-content #publications {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    scroll-margin-top: 6rem;
+}
+
+.education-page h1,
+.teaching-page h1,
+.service-page h1,
+.publications-page .post-content #publications {
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    letter-spacing: -0.035em;
+}
+
+.education-record {
+    display: block;
+}
+
+.education-record h2 {
+    margin: 1.75rem 0 0.25rem;
+}
+
+.education-record ul {
+    margin: 0;
+    padding: 1rem 0 0.5rem;
+    list-style: none;
+    color: var(--secondary);
+    font-size: 0.875rem;
+    line-height: 1.65;
+}
+
+.education-record li + li {
+    margin-top: 1.25rem;
+}
+
+.education-record strong {
+    color: var(--primary);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.education-record a {
+    color: var(--content);
+    font-size: 0.9375rem;
+    text-decoration: underline;
+    text-decoration-color: var(--navy-mid);
+    text-underline-offset: 0.18em;
+}
+
+.education-record a:hover,
+.education-record a:focus-visible {
+    text-decoration-color: currentColor;
+}
+
+@media (max-width: 36rem) {
+    .education-page .education-record h2 {
+        font-size: 1.625rem;
+    }
+}

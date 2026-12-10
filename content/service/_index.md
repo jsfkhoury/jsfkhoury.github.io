@@ -1,107 +1,99 @@
 ---
-title: "Services"
+title: "Professional Services"
 description: ""
+aliases: ["/service/page/1/"]
 ---
 
-<div style='text-align: justify; text-justify: inter-word;'>
+## 2027 {#service-2027 .service-year}
 
-<br>
+### IEEE Symposium on Security and Privacy
 
-## Professional Services
+Program Committee Member
 
----
+### USENIX Security {#usenix-security-2027}
 
-* **16th ACM Conference on Data and Application Security and Privacy (CODASPY 2026)** <br>
-Program Committee | 2026
+Program Committee Member
 
-<br>
+## 2026 {#service-2026 .service-year}
 
-* **USENIX Security** <br>
-Artifact Evaluator Committee Member | 2026
+### ACM Conference on Data and Application Security and Privacy (CODASPY) {#acm-conference-on-data-and-application-security-and-privacy}
 
-<br>
+Program Committee
 
-* **IEEE/IFIP Network Operations and Management (NOMS)** <br>
-Reviewer | 2026
+### USENIX Security
 
-<br>
+Artifact Evaluator Committee Member\
+[Noteworthy Reviewer Recognition](https://secartifacts.github.io/usenixsec2026/awards#-noteworthy-reviewer-recognition)
 
-* **IEEE/IFIP Network Operations and Management (NOMS)** <br>
-Experience Session Co-chair | 2026
+### IEEE/IFIP Network Operations and Management (NOMS)
 
-<br>
+Reviewer
 
-* **IEEE Transactions on Network and Service Management (TNSM)** <br>
-Associate Editor | 2025-2026
+### IEEE/IFIP Network Operations and Management (NOMS)
 
-<br>
+Experience Session Co-chair
 
-* **Southeast Symposium on Contemporary Engineering Topics (SSCET) 2025** <br>
-Co-chair of the Cybersecurity track | 2025
+### IEEE Transactions on Network and Service Management (TNSM)
 
-<br>
+Associate Editor · 2025–2026
 
-* **USENIX Security** <br>
-Artifact Evaluator Committee Member | 2025 <br>
-<a href='https://secartifacts.github.io/usenixsec2025/awards#-noteworthy-reviewer-recognition' target='_blank'>Noteworthy Reviewer Recognition</a> and 
-<a href='https://secartifacts.github.io/usenixsec2025/awards#-ninja-reviewer-recognition' target='_blank'>Ninja Reviewer Recognition</a>
+## 2025 {#service-2025 .service-year}
 
-<br>
+### Southeast Symposium on Contemporary Engineering Topics (SSCET)
 
-* **USENIX Security** <br>
-Artifact Evaluator Committee Member | 2024
+Co-chair of the Cybersecurity track
 
-<br>
+### USENIX Security
 
-* **Computers & Security** <br>
-Reviewer | 2025
+Artifact Evaluator Committee Member\
+[Noteworthy Reviewer Recognition](https://secartifacts.github.io/usenixsec2025/awards#-noteworthy-reviewer-recognition) and [Ninja Reviewer Recognition](https://secartifacts.github.io/usenixsec2025/awards#-ninja-reviewer-recognition)
 
-<br>
+### Computers & Security
 
-* **Computer Networks** <br>
-Reviewer | 2025
+Reviewer
 
+### Computer Networks
 
-<br>
+Reviewer
 
-* **IEEE ICC Workshop** <br>
-Chair Session | 2024 (Denver, CO)
+## 2024 {#service-2024 .service-year}
 
-<br>
+### USENIX Security
 
-* **IEEE IoT Magazine** <br>
-Reviewer | 2024
+Artifact Evaluator Committee Member
 
-<br>
+### IEEE ICC Workshop
 
-* **DFRWS EU** <br>
-Subreviewer/External Reviewer | 2024
+Chair Session (Denver, CO)
 
-<br>
+### IEEE IoT Magazine
 
-* **ARES Conference** <br>
-PC member (GRASEC Workshop) | 2024
+Reviewer
 
-<br>
+### DFRWS EU
 
-* **IEEE TNSM** <br>
-Reviewer | 2023
+Subreviewer/External Reviewer
 
-<br>
+### ARES Conference
 
-* **NeurIPS Temporal Graph Learning (TGL) Workshop** <br>
-Reviewer | 2023
+PC member (GRASEC Workshop)
 
-<br>
+## 2023 {#service-2023 .service-year}
 
-* **ARES Conference** <br>
-PC member (GRASEC Workshop) and Subreviewer/External Reviewer | 2023
+### IEEE TNSM
 
-<br>
+Reviewer
 
-* **ARES Conference** <br>
-Subreviewer/External Reviewer | 2021
+### NeurIPS Temporal Graph Learning (TGL) Workshop
 
----
+Reviewer
 
-</div>
+### ARES Conference
+
+PC member (GRASEC Workshop) and Subreviewer/External Reviewer
+
+## 2021 {#service-2021 .service-year}
+
+### ARES Conference
+
+Subreviewer/External Reviewer

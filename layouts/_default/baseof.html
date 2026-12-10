@@ -16,9 +16,10 @@
     {{- if not .IsHome  }}
     {{- partialCached "header.html" . .Page -}}
     {{- end }}
-    <main class="main">
+    <main class="main{{ if and .IsSection (eq .Section "publications") }} publications-page{{ end }}">
         {{- block "main" . }}{{ end }}
     </main>
     {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
+    {{ partialCached "glyph-loop-script.html" . }}
 </body>
 </html>

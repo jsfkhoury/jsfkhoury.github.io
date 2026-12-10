@@ -1,0 +1,238 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Research duck sprite studio (build tool)</title>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+import {RoundedBoxGeometry} from '/three/examples/jsm/geometries/RoundedBoxGeometry.js';
+
+const renderer = new T.WebGLRenderer({alpha:true, antialias:true, preserveDrawingBuffer:true});
+renderer.setSize(168, 186);
+renderer.setClearColor(0, 0);
+const scene = new T.Scene();
+const camera = new T.OrthographicCamera(-1.27, 1.27, 1.406, -1.406, .1, 50);
+camera.position.set(-5.4, 3.15, 4.65);
+camera.lookAt(0, 1.13, .04);
+scene.add(new T.HemisphereLight(0xfffaf0, 0x9295a3, 1.7));
+for (const [xyz, color, power] of [
+    [[-4,7,5], 0xfff3d9, 2.6], [[3,4,-3], 0xd4e7ff, 2.3], [[-1,2,-4], 0xffffef, .7]
+]) {
+    const light = new T.DirectionalLight(color, power);
+    light.position.set(...xyz); scene.add(light);
+}
+const v = (x,y,z) => new T.Vector3(x,y,z);
+const group = p => { const g = new T.Group(); p.add(g); return g; };
+const paint = (color, metallic=.1, roughness=.38) => new T.MeshStandardMaterial({color,metalness:metallic,roughness});
+function mesh(p, geometry, material, x=0,y=0,z=0) {
+    const m = new T.Mesh(geometry,material); p.add(m); m.position.set(x,y,z); return m;
+}
+function box(p,w,h,d,r,mat,x,y,z) {
+    return mesh(p,new RoundedBoxGeometry(w,h,d,4,r),mat,x,y,z);
+}
+function cylinder(p,r,d,mat,x,y,z,axis='z') {
+    const m=mesh(p,new T.CylinderGeometry(r,r,d,40),mat,x,y,z);
+    if(axis==='z') m.rotation.x=Math.PI/2;
+    if(axis==='x') m.rotation.z=Math.PI/2;
+    return m;
+}
+const metal=paint(0x69717d,.58), ink=paint(0x171d29,.35), joint=paint(0x303845,.55);
+const glint=new T.MeshBasicMaterial({color:0xf0fbff});
+const shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=64;
+const ctx=shadowCanvas.getContext('2d'), grad=ctx.createRadialGradient(32,32,1,32,32,32);
+grad.addColorStop(0,'rgba(32,33,45,.32)');grad.addColorStop(.5,'rgba(32,33,45,.14)');grad.addColorStop(1,'rgba(32,33,45,0)');
+ctx.fillStyle=grad;ctx.fillRect(0,0,64,64);
+const shadowMap=new T.CanvasTexture(shadowCanvas);
+
+// An arched ceramic hood with a recessed face and a machined camera bezel.
+function hood(p,width,height,depth,bevel,mat,z=0) {
+    const s=new T.Shape(), w=width/2, bottom=-height*.42, top=height*.58;
+    s.moveTo(-w,bottom);s.lineTo(w,bottom);s.lineTo(w,top-height*.34);
+    s.quadraticCurveTo(w,top,w*.53,top);s.lineTo(-w*.53,top);
+    s.quadraticCurveTo(-w,top,-w,top-height*.34);s.closePath();
+    return mesh(p,new T.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelSegments:4,bevelSize:bevel,bevelThickness:bevel,curveSegments:18}),mat,0,0,z-depth/2);
+}
+
+function beam(p,a,b,width,mat) {
+    const rod=box(p,width,a.distanceTo(b),width,.024,mat,0,0,0);
+    rod.position.copy(a).lerp(b,.5);
+    rod.quaternion.setFromUnitVectors(v(0,1,0),b.clone().sub(a).normalize());
+}
+function robot() {
+    const shell=paint(0xe9e9e3,.16), accent=paint(0xf2a12b,.18);
+    const optic=paint(0xb1d35d,.29), root=group(scene), torso=group(root);
+    box(torso,.68,.39,.66,.095,shell,0,.03,0);
+    box(torso,.60,.17,.60,.055,ink,0,-.16,-.02);
+    for (const x of [-.35,.35]) {
+        box(torso,.065,.24,.46,.03,shell,x,0,-.015);
+        for(const z of [-.17,.15]) cylinder(torso,.034,.014,metal,x*1.1,.005,z,'x');
+    }
+    const neck=group(torso);neck.position.set(0,.15,-.115);
+    const stalk=box(neck,.19,.64,.17,.028,ink,0,.29,.12);stalk.rotation.x=.30;
+    for(const y of [.12,.44]) cylinder(neck,.10,.245,joint,0,y,.025+y*.30,'x');
+    const head=group(neck);head.position.set(0,.65,.195);
+    hood(head,.80,.50,.72,.043,shell);
+    hood(head,.72,.414,.028,.021,joint,.408);
+    box(head,.874,.103,.854,.044,accent,0,-.218,.026);
+    cylinder(head,.198,.055,accent,0,.044,.451);
+    cylinder(head,.15,.04,ink,0,.044,.484);
+    cylinder(head,.112,.017,optic,0,.044,.515);
+    cylinder(head,.073,.018,paint(0x172b3b,.3,.2),0,.044,.528);
+    cylinder(head,.026,.008,glint,-.024,.080,.541);
+    for(const x of [-.408,.408]){
+        cylinder(head,.102,.020,accent,x*1.09,-.102,-.018,'x');
+        cylinder(head,.034,.025,metal,x*1.12,-.102,-.018,'x');
+    }
+    const legs=[-1,1].map(side=>{
+        const x=side*.29, foot=group(root);
+        box(foot,.265,.11,.44,.042,accent,0,.033,.074);
+        box(foot,.21,.115,.236,.038,shell,0,.101,.015);
+        const thigh=box(root,.174,1,.20,.045,joint,0,0,0);
+        const shin=box(root,.149,1,.161,.035,ink,0,0,0);
+        const hinge=[.128,.104,.074].map(rad=>{
+            const g=group(root);cylinder(g,rad,.215,joint,0,0,0,'x');
+            cylinder(g,rad*.86,.032,metal,side*.116,0,0,'x');
+            cylinder(g,rad*.52,.034,shell,side*.132,0,0,'x');return g;
+        });
+        const shadow=mesh(root,new T.PlaneGeometry(.54,.79),new T.MeshBasicMaterial({map:shadowMap,transparent:true,depthWrite:false}),x,.001,0);
+        shadow.rotation.x=-Math.PI/2;
+        return {side,x,foot,thigh,shin,hinge,shadow};
+    });
+    return {root,torso,neck,head,legs};
+}
+const guard=robot();
+
+const clamp=x=>Math.max(0,Math.min(1,x));
+const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+const sweep=(t,a,b)=>ease((t-a)/(b-a));
+const soft=(t,a,b)=>{const x=clamp((t-a)/(b-a));return x*x*x*(x*(x*6-15)+10)};
+const bump=(t,a,m,b)=>sweep(t,a,m)*(1-sweep(t,m,b));
+function link(m,a,b){
+    m.position.copy(a).lerp(b,.5);m.scale.y=a.distanceTo(b);
+    const up=b.clone().sub(a).normalize();if(up.y<0)up.negate();
+    m.quaternion.setFromUnitVectors(v(0,1,0),up);
+}
+// A foot re-plants in steps: it stays where it is until its window opens, then lifts, swings
+// to the new heading and sets down. Returns the heading (as a share of the full turn) and lift.
+function stepper(t,windows){
+    let held=0;
+    for(const [a,b,to] of windows){
+        if(t<a) return {y:held,lift:0};
+        if(t<b){const p=(t-a)/(b-a);return {y:held+(to-held)*soft(p,0,1),lift:Math.sin(Math.PI*p)};}
+        held=to;
+    }
+    return {y:held,lift:0};
+}
+let dip=0;  // an extra crouch while the duck breathes in the held look
+function pose(bot,t,take,stand=1,feet=null) {
+    const walking=take==='walk', idle=take==='idle';
+    const phase=t*2*Math.PI;
+    const breathe=idle ? (1-Math.cos(phase))*.5 : 0;
+    const glance=idle ? bump(t,.26,.56,.94) : 0;
+    // A skip is two quick hops on one foot, with the other foot held up the whole time.
+    const skip=take==='skip', jumping=take==='hop'||skip, u=skip ? (t*2)%1 : t;
+    const tuck=skip ? sweep(t,.02,.14)*(1-sweep(t,.88,.99)) : 0;
+    const flight=clamp((u-.24)/.50);
+    const arc=jumping ? 4*flight*(1-flight) : 0;
+    const coil=jumping ? .14*bump(u,0,.15,.24)+.11*bump(u,.74,.83,1) : 0;
+    const rise=.24*arc;
+    const bob=walking ? .060*Math.sin(phase)**2 : 0;
+    // Let the knees absorb the small change in height. The feet stay planted.
+    const hipY=.815+bob-.040*breathe-dip+rise-coil;
+    bot.torso.position.set(0,hipY+.205,0);
+    bot.torso.rotation.x=0;
+    bot.neck.rotation.x=coil*.8-.065*arc;
+    bot.head.rotation.x=.066*glance;
+    bot.head.rotation.y=.13*glance;
+    bot.head.rotation.z=.045*glance;
+    if (walking) {
+        bot.torso.rotation.z=.068*Math.sin(phase);
+        bot.neck.rotation.x=.085*Math.sin(phase*2);
+    } else bot.torso.rotation.z=idle ? .027*Math.sin(phase) : 0;
+    for(const leg of bot.legs){
+        const near=leg.side<0, mine=feet&&feet[near?0:1];
+        const step=near ? phase : phase+Math.PI;
+        const held=skip&&!near ? .30*tuck : 0;
+        const lift=(jumping ? rise+(near ? .095 : .065)*arc+held : walking ? .218*Math.max(0,-Math.sin(step))**1.4 : 0)+(mine ? .16*mine.lift : 0);
+        // While turning, the feet draw in from the walking stride to the standing stance.
+        const footZ=(walking ? .25*Math.cos(step) : (near ? 1 : -1)*(.25-.08*stand))-(skip&&!near ? .10*tuck : 0);
+        // A foot that has not stepped yet keeps its old heading, so the body turns above it.
+        const turn=mine ? mine.rel : 0, sin=Math.sin(turn), cos=Math.cos(turn);
+        const fx=leg.x*cos+footZ*sin, fz=-leg.x*sin+footZ*cos;
+        leg.foot.rotation.order='YXZ';leg.foot.rotation.set(-lift*1.1,turn,0);
+        leg.foot.position.set(fx,.022+lift,fz);
+        leg.shadow.position.set(fx+.065*sin,.001,fz+.065*cos);leg.shadow.rotation.z=turn;leg.shadow.material.opacity=Math.max(.15,1-lift*2.7);
+        const a=v(leg.x,hipY,-.015), c=v(fx,.145+lift,fz);
+        const u=c.clone().sub(a),d=u.length(),l1=.405,l2=.43;u.divideScalar(d);
+        const along=(l1*l1-l2*l2+d*d)/(2*d),bend=Math.sqrt(Math.max(0,l1*l1-along*along));
+        // The knee bends in the plane of the leg and the forward direction, as before.
+        const ahead=v(0,0,1).addScaledVector(u,-u.z).normalize();
+        const k=a.clone().addScaledVector(u,along).addScaledVector(ahead,-bend);
+        link(leg.thigh,a,k);link(leg.shin,k,c);
+        [a,k,c].forEach((p,i)=>leg.hinge[i].position.copy(p));
+    }
+    if (feet) bot.torso.rotation.z+=.05*(feet[1].lift-feet[0].lift);
+}
+// The walk is seen from the side. The duck then turns to face the camera, stands and hops
+// there, and does a backward somersault around its middle.
+const FRONT=Math.atan2(camera.position.x,camera.position.z), PIVOT=1.1, JUMP=.68, EXTRA=110;
+const spin=new T.Group();
+scene.add(spin);spin.add(guard.root);guard.root.position.y=-PIVOT;spin.rotation.order='YXZ';
+window.drawDuck=(t,take)=>{
+    const flip=take==='flip';
+    renderer.setSize(168,186+(flip?EXTRA:0));
+    camera.top=1.406+(flip?EXTRA/66.14:0);camera.updateProjectionMatrix();
+    let yaw=FRONT, roll=0, up=0;
+    if (take==='walk') yaw=0;
+    if (take==='lookleft'||take==='lookright'||take==='holdleft'||take==='holdright') {
+        // Looking to one side is baked in three parts. "look" rows hold the turn to the side (23
+        // frames) and the turn back (22 frames). "hold" rows are a seamless 61-frame loop for the
+        // time in between, in the turned pose: slow breaths, a head that drifts a little each way
+        // and a faint rock of the body, at rest in the turned pose at the start and halfway, so
+        // the page can join the parts and repeat the loop without a visible seam.
+        const side=take.endsWith('left') ? -1 : 1, swing=.5*side, TURNED=.52;
+        const holding=take.startsWith('hold');
+        const f=Math.round(t*(holding ? 60 : 44));
+        let tt=TURNED, w1=0, w2=0;
+        if (holding) {
+            // Two slow gestures, each starting and ending at rest, so the page can leave after either.
+            const s=f/61, second=s>=.5, u=(s*2)%1;
+            w1=(1-Math.cos(2*Math.PI*u))/2*(second ? .75 : 1);              // a slow breath
+            w2=(second ? -1.2 : 1.5)*Math.sin(2*Math.PI*u)*w1/(second ? .75 : 1); // head drifts out and back
+        } else if (f<=22) tt=TURNED*f/22;
+        else tt=TURNED+(1-TURNED)*(f-22)/22;
+        const body=soft(tt,.02,.36)*(1-soft(tt,.60,.96)), head=soft(tt,0,.27)*(1-soft(tt,.50,.88));
+        yaw=FRONT+swing*body+side*.03*w2;
+        const feet=[
+            stepper(tt,[[.08,.19,.55],[.34,.45,1],[.58,.69,.45],[.82,.93,0]]),
+            stepper(tt,[[.16,.27,.55],[.40,.51,1],[.66,.77,.45],[.88,.97,0]])];
+        // Small steps only, and both feet stay flat on the ground while holding the look.
+        feet.forEach(f=>{f.lift*=.4;f.rel=FRONT+swing*f.y-yaw;});
+        dip=.03*w1;
+        pose(guard,0,'idle',1,feet);
+        dip=0;
+        guard.head.rotation.y=swing*(head-body)*.75+side*(.05*w1+.08*w2);
+        guard.head.rotation.x=.04*w1-.02*w2;
+        guard.head.rotation.z=-.03*side*w2;
+        guard.torso.rotation.z+=.022*w2;
+    } else if (take==='turn') {
+        // Walking to facing us: the head turns first, then the body, with the feet stepping round.
+        const body=soft(t,0,1), head=soft(t,0,.72);
+        yaw=FRONT*body;
+        const feet=[
+            stepper(t,[[.06,.18,.3],[.40,.52,.7],[.74,.86,1]]),
+            stepper(t,[[.16,.28,.45],[.52,.64,.85],[.84,.95,1]])];
+        feet.forEach(f=>f.rel=FRONT*f.y-yaw);
+        pose(guard,0,'idle',body,feet);
+        guard.head.rotation.y=FRONT*(head-body)*.55;
+    }
+    else if (flip) {
+        const air=clamp((t-.24)/.50);
+        roll=-2*Math.PI*sweep(t,.26,.70);up=JUMP*4*air*(1-air);
+        pose(guard,t,'hop');
+    } else pose(guard,t,take);
+    const grounded=!flip||(roll===0&&up<.01);
+    for(const leg of guard.legs) leg.shadow.visible=grounded;
+    spin.rotation.set(roll,yaw,0);spin.position.y=PIVOT+up;
+    renderer.render(scene,camera);return renderer.domElement.toDataURL('image/png').split(',')[1];
+};
+</script>

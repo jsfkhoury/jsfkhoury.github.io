@@ -26,12 +26,30 @@
 {{- partial "extend_footer.html" . }}
 
 <script>
-    let menu = document.getElementById('menu')
-    if (menu) {
-        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
-        }
+    const menuToggle = document.getElementById('menu-toggle');
+    if (menuToggle) {
+        const nav = menuToggle.closest('nav');
+        const menu = document.getElementById('menu');
+        const isOpen = () => menuToggle.getAttribute('aria-expanded') === 'true';
+        const setOpen = open => menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.hidden = false;
+        menuToggle.addEventListener('click', () => setOpen(!isOpen()));
+        menu.addEventListener('click', event => {
+            if (event.target.closest('a')) setOpen(false);
+        });
+        document.addEventListener('click', event => {
+            if (!nav.contains(event.target)) setOpen(false);
+        });
+        nav.addEventListener('focusout', event => {
+            if (!nav.contains(event.relatedTarget)) setOpen(false);
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && isOpen()) {
+                setOpen(false);
+                menuToggle.focus();
+            }
+        });
+        window.matchMedia('(max-width: 768px)').addEventListener('change', () => setOpen(false));
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {

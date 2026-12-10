@@ -27,9 +27,13 @@
 
 {{- if .Content }}
 <div class="post-content">
+  {{- $content := .Content }}
+  {{- if and .IsSection (eq .Section "publications") }}
+    {{- $content = partial "publication-entries.html" $content }}
+  {{- end }}
   {{- if not (.Param "disableAnchoredHeadings") }}
-  {{- partial "anchored_headings.html" .Content -}}
-  {{- else }}{{ .Content }}{{ end }}
+  {{- partial "anchored_headings.html" $content -}}
+  {{- else }}{{ $content }}{{ end }}
 </div>
 {{- end }}
 

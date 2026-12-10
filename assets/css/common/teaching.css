@@ -1,0 +1,30 @@
+.teaching-page header p {
+    border-top: 1px solid var(--navy-mid);
+    padding-block: 1.25rem 2rem;
+    color: var(--content);
+    font-size: 1rem;
+}
+
+.teaching-course {
+    padding-block: 0 0.5rem;
+}
+
+.teaching-name {
+    margin: 1rem 0 0;
+    color: var(--primary);
+    font: 600 1.1875rem/1.4 Georgia, "Times New Roman", serif;
+}
+
+.teaching-sessions {
+    margin-block-start: 0.375rem;
+    color: var(--secondary);
+    font-size: 0.875rem;
+}
+
+.teaching-description {
+    margin-block-start: 0.75rem;
+    max-width: 70ch;
+    color: var(--content);
+    font-size: 1rem;
+    line-height: 1.65;
+}

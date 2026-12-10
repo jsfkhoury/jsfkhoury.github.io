@@ -1,0 +1,273 @@
+.duck-duel {
+    /* The duck works the band above "Research", the same lane the planes fly through. */
+    --lift: 24px;
+    grid-area: 1 / 1;
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 240 / 62;
+    pointer-events: none;
+}
+
+.duck-track {
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    translate: -50% calc(var(--lift) * -1);
+    width: var(--track-width, 100%);
+    /* Clip only sideways, so the flip can rise above the lane. */
+    overflow-x: clip;
+    overflow-y: visible;
+}
+.duck-marks {
+    display: block;
+    position: relative;
+    height: 100%;
+    aspect-ratio: 56 / 62;
+    margin-inline: auto;
+}
+.duck-bot {
+    --edge: var(--left-edge);
+    --idle-time: 1.85s;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    transform-origin: 50% 92%; /* the feet */
+}
+.duck-bot .duck-strip {
+    display: block;
+    width: 6100%;
+    height: 900%; /* walk, turn, idle, hop, look left, look right, skip, hold left, hold right */
+    max-width: none;
+    border-radius: 0;
+    transform: none;
+}
+
+/* The somersault is a separate, taller sheet that takes over from the standing duck. */
+.duck-flip {
+    display: none;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: var(--flip-h);
+    overflow: hidden;
+}
+.duck-flip-strip {
+    display: block;
+    width: 4200%;
+    height: 100%;
+    max-width: none;
+    border-radius: 0;
+    transform: none;
+}
+
+/* Speech bubble: a soft grey cloud with puffy edges, trailed by two small puffs. The outline
+   is drawn by the script to fit the text. */
+.duck-say {
+    --say-ink: #2b303b;
+    --say-muted: #6b7280;
+    --say-edge: rgba(98, 107, 122, .38);
+    /* Half the duck's width, as a share of the stage. */
+    --duck-half: calc(100% * 28 / 240);
+    position: absolute;
+    /* Centered on the duck's middle, so the cloud sits level with its body. */
+    top: calc(50% - var(--lift));
+    translate: 0 -50%;
+    z-index: 2;
+    display: block;
+    width: max-content;
+    color: var(--say-ink);
+    font: 600 10px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    visibility: hidden;
+    filter: drop-shadow(0 6px 7px rgba(52, 60, 76, .24)) drop-shadow(0 1px 1.5px rgba(52, 60, 76, .16));
+}
+.duck-say[data-side="right"] { left: calc(50% + var(--duck-half) + 9px); --origin: 0% 78%; --dx: -12px; }
+.duck-say[data-side="left"] { right: calc(50% + var(--duck-half) + 9px); --origin: 100% 78%; --dx: 12px; }
+
+.duck-say-card {
+    position: relative;
+    display: block;
+    padding: 8px 13px 9px;
+    transform-origin: var(--origin);
+}
+.duck-say-cloud {
+    position: absolute;
+    left: -6px;
+    top: -6px;
+    overflow: visible;
+    pointer-events: none;
+}
+.duck-say-cloud .cloud-body { fill: url(#duck-cloud-fill); stroke: var(--say-edge); stroke-width: 1; stroke-linejoin: round; }
+.duck-say-cloud .cloud-glow { fill: url(#duck-cloud-glow); }
+.duck-say-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    text-align: center;
+}
+.duck-say-label {
+    color: var(--say-muted);
+    font-size: calc(7.5px * var(--fit, 1));
+    font-weight: 600;
+    letter-spacing: .06em;
+    white-space: nowrap;
+}
+.duck-say-text {
+    font-size: calc(9.5px * var(--fit, 1));
+    font-weight: 700;
+    letter-spacing: -.005em;
+    white-space: nowrap;
+}
+.duck-say template { display: none; }
+
+/* Two puffs leave the top of the duck's head, the smaller one first. Positions are measured
+   from the cloud's inner edge; the head's upper part sits about 15px below the cloud's top. */
+.duck-puff {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fdfdfd, #d9dce2);
+    box-shadow: 0 0 0 1px var(--say-edge);
+    transform-origin: 50% 50%;
+}
+/* They leave the upper part of the head and slope down, close together, into the cloud's
+   upper corner: the small one first, the larger one a little lower and nearer. */
+.duck-puff:nth-of-type(1) { width: 7px; height: 7px; top: calc(50% - 16px); }
+.duck-puff:nth-of-type(2) { width: 5px; height: 5px; top: calc(50% - 20px); }
+.duck-say[data-side="right"] .duck-puff:nth-of-type(1) { left: -9px; }
+.duck-say[data-side="right"] .duck-puff:nth-of-type(2) { left: -18px; }
+.duck-say[data-side="left"] .duck-puff:nth-of-type(1) { right: -9px; }
+.duck-say[data-side="left"] .duck-puff:nth-of-type(2) { right: -18px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* The puffs leave the duck's head first, and the cloud grows out of them. */
+    .duck-say[data-state="in"], .duck-say[data-state="out"] { visibility: visible; }
+    .duck-say[data-state="in"] .duck-puff { animation: puff-in 340ms cubic-bezier(.3, 1.5, .5, 1) both; }
+    .duck-say[data-state="in"] .duck-puff:nth-of-type(2) { animation-delay: 0ms; }
+    .duck-say[data-state="in"] .duck-puff:nth-of-type(1) { animation-delay: 110ms; }
+    .duck-say[data-state="in"] .duck-say-card { animation: cloud-in 620ms cubic-bezier(.2, .9, .25, 1.12) 220ms both; }
+    .duck-say[data-state="out"] .duck-say-card { animation: cloud-out 380ms ease-in both; }
+    .duck-say[data-state="out"] .duck-puff { animation: puff-out 260ms ease-in both; }
+}
+
+/* Without scripting or with reduced motion, show the standing duck. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .duck-duel[data-entry="waiting"] .duck-bot { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .duck-duel:not([data-entry]) .duck-strip {
+        animation: duck-idle var(--idle-time) steps(42, end) infinite;
+    }
+    .duck-duel[data-entry="walking"] .duck-bot {
+        animation: duck-arrive var(--entry-time) linear both;
+    }
+    .duck-duel[data-entry="walking"] .duck-strip {
+        --strip-y: 0%;
+        animation: duck-pose var(--stride-time) steps(42, end) infinite;
+    }
+    /* At the middle, the duck turns from the side to face the viewer. */
+    .duck-duel[data-entry="turning"] .duck-strip {
+        animation: duck-turn 1500ms steps(45, end) both;
+    }
+    .duck-duel:not([data-entry]) .is-hopping .duck-strip {
+        animation: duck-hop 580ms steps(21, end);
+    }
+    .duck-duel:not([data-entry]) .duck-bot.is-flipping .duck-strip { visibility: hidden; }
+    .duck-duel:not([data-entry]) .duck-bot.is-flipping + .duck-flip { display: block; }
+    /* Looking to one side has three parts: turn (23 frames), keep looking in that pose with slow
+       small movements, in a loop, for as long as the bubble stays, then turn back (22 frames). */
+    .duck-duel:not([data-entry]) .duck-bot.is-looking-left .duck-strip { --look-row: 4; --hold-row: 7; }
+    .duck-duel:not([data-entry]) .duck-bot.is-looking-right .duck-strip { --look-row: 5; --hold-row: 8; }
+    .duck-duel:not([data-entry]) .duck-bot:is(.is-looking-left, .is-looking-right) .duck-strip {
+        animation: duck-look-in 767ms steps(23, end) both;
+    }
+    .duck-duel:not([data-entry]) .duck-bot:is(.is-looking-left, .is-looking-right).is-holding .duck-strip {
+        animation: duck-look-hold 2033ms steps(61, end) infinite;
+    }
+    .duck-duel:not([data-entry]) .duck-bot:is(.is-looking-left, .is-looking-right).is-returning .duck-strip {
+        animation: duck-look-out 733ms steps(22, end) both;
+    }
+    /* Now and then it skips twice on one foot, either one. */
+    .duck-duel:not([data-entry]) .duck-bot.is-skipping .duck-strip {
+        animation: duck-skip 1500ms steps(42, end) both;
+    }
+    .duck-bot.is-mirrored { transform: scaleX(-1); }
+    .duck-bot.is-flipping + .duck-flip .duck-flip-strip {
+        animation: duck-somersault 1400ms steps(41, end) both;
+    }
+}
+
+@keyframes duck-pose {
+    from { transform: translate(0, var(--strip-y, 0%)); }
+    to { transform: translate(calc(-100% * 42 / 61), var(--strip-y, 0%)); }
+}
+
+@keyframes duck-turn {
+    from { transform: translate(0, calc(-100% * 1 / 9)); }
+    to { transform: translate(calc(-100% * 45 / 61), calc(-100% * 1 / 9)); }
+}
+
+@keyframes duck-idle {
+    from { transform: translate(0, calc(-100% * 2 / 9)); }
+    to { transform: translate(calc(-100% * 42 / 61), calc(-100% * 2 / 9)); }
+}
+
+@keyframes duck-hop {
+    from { transform: translate(0, calc(-100% * 3 / 9)); }
+    to { transform: translate(calc(-100% * 21 / 61), calc(-100% * 3 / 9)); }
+}
+
+@keyframes duck-look-in {
+    from { transform: translate(0, calc(-100% * var(--look-row) / 9)); }
+    to { transform: translate(calc(-100% * 23 / 61), calc(-100% * var(--look-row) / 9)); }
+}
+
+@keyframes duck-look-hold {
+    from { transform: translate(0, calc(-100% * var(--hold-row) / 9)); }
+    to { transform: translate(-100%, calc(-100% * var(--hold-row) / 9)); }
+}
+
+@keyframes duck-look-out {
+    from { transform: translate(calc(-100% * 23 / 61), calc(-100% * var(--look-row) / 9)); }
+    to { transform: translate(calc(-100% * 45 / 61), calc(-100% * var(--look-row) / 9)); }
+}
+
+@keyframes duck-skip {
+    from { transform: translate(0, calc(-100% * 6 / 9)); }
+    to { transform: translate(calc(-100% * 42 / 61), calc(-100% * 6 / 9)); }
+}
+
+/* A jump with a backward roll in the air, drawn frame by frame. */
+@keyframes duck-somersault {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% * 41 / 42)); }
+}
+
+@keyframes duck-arrive {
+    from { translate: var(--edge) 0; }
+    to { translate: 0 0; }
+}
+
+@keyframes cloud-in {
+    0% { opacity: 0; transform: translate(var(--dx), 7px) scale(.35); }
+    55% { opacity: 1; }
+    100% { opacity: 1; transform: none; }
+}
+
+@keyframes cloud-out {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translateY(-6px) scale(.88); filter: blur(2px); }
+}
+
+@keyframes puff-in {
+    from { opacity: 0; transform: scale(.2); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes puff-out {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: scale(.4); }
+}

@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section class="missing-page" aria-labelledby="missing-heading">
+    <p class="missing-status">HTTP 404 <span aria-hidden="true">/</span> Page not found</p>
+    <div class="missing-code" data-flip-loop data-flip-glyphs="0123456789ABCDEF" aria-hidden="true">
+        <ol data-flip-source hidden>
+            <li data-caption="Base 10 · Decimal">404</li>
+            <li data-caption="Base 16 · Hexadecimal">194</li>
+            <li data-caption="Base 2 · Binary">110010100</li>
+        </ol>
+        <div class="missing-digits">
+            <span class="missing-static">404</span><span data-flip-display hidden></span>
+        </div>
+        <p data-flip-caption>Base 10 · Decimal</p>
+    </div>
+    <h1 id="missing-heading" data-static-title>Not found in any base.</h1>
+    <p class="missing-copy">This address doesn’t point to a page.</p>
+    <a class="missing-home" href="{{ site.Home.RelPermalink }}"><span aria-hidden="true">←</span> Back to homepage</a>
+</section>
+{{ end }}

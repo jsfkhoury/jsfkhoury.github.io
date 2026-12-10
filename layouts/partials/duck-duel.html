@@ -1,0 +1,67 @@
+{{- /*
+  The duck shares publications from this site, one at a time and at random.
+  Each item is the "[VENUE '26]" tag of a publication, written "VENUE 2026". The script keeps
+  those of the current year.
+*/ -}}
+{{- $news := slice }}
+
+{{- with site.GetPage "/publications" }}
+{{- range findRESubmatch `(?m)^\* \*\*\[(.+?) '(\d\d)\]\*\*` .RawContent }}
+{{- $year := add 2000 (int (index . 2)) }}
+{{- $news = $news | append (dict "label" "Publication" "year" $year "text" (printf "%s %d" (index . 1) $year)) }}
+{{- end }}
+{{- end }}
+
+{{- $seen := dict }}
+{{- /* The production build writes obfuscated copies to js/dist (npm run obfuscate); they are already
+       compact, and Hugo's minifier would only break them. Otherwise use the readable source. */ -}}
+{{- $ducks := resources.Get "js/dist/duck-duel.js" -}}
+{{- if not $ducks }}{{ $ducks = resources.Get "js/duck-duel.js" | minify }}{{ end -}}
+{{- $ducks = $ducks | fingerprint }}
+<span class="duck-duel" aria-hidden="true" data-entry="waiting" data-scene="ducks"
+      data-script="{{ $ducks.RelPermalink }}" data-integrity="{{ $ducks.Data.Integrity }}">
+    <span class="duck-track"><span class="duck-marks">
+        {{- $atlas := resources.Get "ducks/duck.webp" | fingerprint }}
+        {{- $flip := resources.Get "ducks/duck-flip.webp" | fingerprint }}
+        <span class="duck-bot">
+            <img class="duck-strip" src="{{ $atlas.RelPermalink }}" alt="" draggable="false">
+        </span>
+        {{- /* The somersault needs room above the duck: tiles are 186 px tall for walking, taller to jump. */}}
+        <span class="duck-flip" style="--flip-h: calc(100% * {{ $flip.Height }} / 186)">
+            <img class="duck-flip-strip" src="{{ $flip.RelPermalink }}" alt="" draggable="false">
+        </span>
+    </span></span>
+    <span class="duck-say">
+        <span class="duck-say-card">
+            <svg class="duck-say-cloud" aria-hidden="true" focusable="false">
+                <defs>
+                    <linearGradient id="duck-cloud-fill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#fdfdfd"/>
+                        <stop offset=".5" stop-color="#eceef1"/>
+                        <stop offset="1" stop-color="#cfd3da"/>
+                    </linearGradient>
+                    <radialGradient id="duck-cloud-glow" cx=".35" cy=".18" r=".7">
+                        <stop offset="0" stop-color="#fff" stop-opacity=".85"/>
+                        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <path class="cloud-body"/>
+                <path class="cloud-glow"/>
+            </svg>
+            <span class="duck-say-body">
+                <span class="duck-say-label"></span>
+                <span class="duck-say-text"></span>
+            </span>
+        </span>
+        <i class="duck-puff"></i><i class="duck-puff"></i>
+        <template data-news>
+            {{- range $news }}
+            {{- $key := printf "%s %s" .label .text }}
+            {{- if not (index $seen $key) }}
+            {{- $seen = merge $seen (dict $key true) }}
+            <span data-label="{{ .label }}" data-year="{{ .year }}">{{ .text }}</span>
+            {{- end }}
+            {{- end }}
+        </template>
+    </span>
+</span>

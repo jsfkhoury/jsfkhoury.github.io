@@ -1,0 +1,6 @@
+{{- /* The production build writes obfuscated copies to js/dist (npm run obfuscate); they are already
+       compact, and Hugo's minifier would only break them. Otherwise use the readable source. */ -}}
+{{- $script := resources.Get "js/dist/glyph-loop.js" -}}
+{{- if not $script }}{{ $script = resources.Get "js/glyph-loop.js" | minify }}{{ end -}}
+{{- $script = $script | fingerprint -}}
+<script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>

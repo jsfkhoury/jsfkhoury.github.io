@@ -1,0 +1,170 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>F-16 airshow turntable · offline art studio</title>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+import {skinX,wingX,wingZ,finX,finY,bodyFinish,intakeFinish,wingFinish,finFinish,sky} from './finish.js';
+
+const renderer = new T.WebGLRenderer({alpha:true, antialias:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(2); renderer.setSize(300,196); renderer.setClearColor(0,0);
+renderer.toneMapping=T.ACESFilmicToneMapping; renderer.toneMappingExposure=1.07;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+const scene=new T.Scene(), jet=new T.Group(); scene.add(jet);
+const camera=new T.OrthographicCamera(-3.85,3.85,3.85*196/300,-3.85*196/300,.1,80);
+// See just into the intake. Keep the longitudinal axis level in the photograph.
+camera.position.set(3.9,6.85,13);camera.up.set(0,13,-6.7).normalize();camera.lookAt(0,.15,0);
+const env=new T.PMREMGenerator(renderer);scene.environment=env.fromEquirectangular(sky()).texture;
+scene.environmentIntensity=.58;
+scene.add(new T.HemisphereLight(0xc8daef,0x837b70,.85));
+const sun=new T.DirectionalLight(0xffefd8,2.65);sun.position.set(4,8,-3);sun.castShadow=true;
+sun.shadow.mapSize.set(1536,1536);
+Object.assign(sun.shadow.camera,{left:-4.3,right:4.3,top:4.3,bottom:-4.3,near:1,far:22});
+sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.009;sun.shadow.bias=-.00015;scene.add(sun);
+const paint=(color,metalness=.09,roughness=.68)=>new T.MeshStandardMaterial({color,metalness,roughness});
+const coated=map=>new T.MeshStandardMaterial({map,metalness:.10,roughness:.71});
+const grey=paint(0x6a7680),dark=paint(0x4e5b66),radome=paint(0x6a6b69,.035,.83);
+const seam=paint(0x46525b),alloy=paint(0x7d7772,.75,.35),nozzle=paint(0x464a4d,.70,.48);
+const intake=paint(0x191c1e,.01,.95),red=paint(0x813b30),silver=paint(0xadaea7,.68,.36),black=paint(0x262d30);
+function add(geo,mat){
+    const m=new T.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;jet.add(m);return m;
+}
+function ellipsoid(x,y,z,a,b,c,mat){
+    const m=add(new T.SphereGeometry(1,36,24),mat);m.position.set(x,y,z);m.scale.set(a,b,c);return m;
+}
+function line(points,r,mat) {
+    const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));
+    return add(new T.TubeGeometry(curve,Math.max(3,points.length*2),r,5,false),mat);
+}
+const norm=(v,[lo,hi])=>(v-lo)/(hi-lo);
+function surface(pos,idx,uv){
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+    g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g;
+}
+// UV seam on the belly. Optional half-dome or flat-roof sections for glass and inlet.
+function loft(rings,mat,kind='round',segments=64){
+    const pos=[],idx=[],uv=[];
+    for(const [x,y,w,h] of rings)for(let k=0;k<=segments;k++){
+        const t=k/segments,a=(t-.5)*Math.PI*(kind==='dome'?1:2),c=Math.cos(a);
+        const v=kind==='inlet'&&c>0?.66*Math.min(1,c*2.35):c;
+        pos.push(x,y+h*v,w*Math.sin(a));uv.push(norm(x,skinX),1-t);
+    }
+    for(let i=1;i<rings.length;i++)for(let k=0;k<segments;k++){
+        const a=(i-1)*(segments+1)+k,b=a+1,c=a+segments+1;
+        idx.push(a,b,c,b,c+1,c);
+    }
+    return add(surface(pos,idx,uv),mat);
+}
+function panel(outline,thickness,mat,plane='wing',height=0,bevel=.014){
+    const shape=new T.Shape(outline.map(([x,y])=>new T.Vector2(x,y)));
+    const m=add(new T.ExtrudeGeometry(shape,{depth:thickness,bevelEnabled:bevel>0,bevelSegments:2,
+        bevelThickness:bevel,bevelSize:bevel,curveSegments:2}),mat);
+    if(plane==='wing'){m.rotation.x=Math.PI/2;m.position.y=height;}else m.position.z=height;
+    return m;
+}
+loft([[-2.68,.02,.305,.288],[-2.49,.031,.353,.32],[-2.22,.047,.399,.357],[-1.8,.051,.435,.387],
+    [-1.20,.045,.477,.414],[-.63,.045,.484,.43],[-.13,.061,.477,.432],[.30,.060,.449,.404],
+    [.70,.052,.408,.355],[1.07,.046,.370,.323],[1.53,.051,.315,.272],[1.85,.063,.272,.234],
+    [2.12,.067,.232,.202]],coated(bodyFinish()));
+loft([[2.119,.067,.234,.204],[2.14,.067,.231,.202]],seam);
+loft([[2.14,.067,.231,.202],[2.40,.071,.203,.177],[2.64,.077,.164,.145],[2.86,.084,.114,.105],
+    [3.06,.091,.052,.052],[3.21,.097,.009,.009]],radome);
+line([[3.19,.097,0],[3.41,.10,0]],.009,silver);
+// A rolled lip leads into a recessed, shaded D-shaped intake below the nose.
+loft([[-1.48,-.17,.28,.16],[-.94,-.235,.374,.235],[-.32,-.27,.40,.267],
+    [.35,-.29,.394,.257],[.82,-.289,.376,.247],[1.14,-.27,.336,.226]],coated(intakeFinish()),'inlet');
+loft([[1.14,-.27,.336,.226],[1.172,-.27,.329,.218],[1.181,-.27,.313,.202]],silver,'inlet');
+loft([[1.181,-.27,.313,.202],[1.13,-.27,.30,.195],[.92,-.27,.282,.18],[.80,-.26,.253,.164]],
+    paint(0x484c4e,.08,.83),'inlet');
+ellipsoid(.806,-.27,0,.012,.17,.28,intake);
+ellipsoid(.94,-.127,0,.29,.04,.14,dark);
+// The canopy's sill follows the narrowing nose, while the dome rises abruptly
+// behind the pilot and sweeps down into the windscreen. No spherical gold blister.
+const hood=[[.29,.432,.021,.015],[.42,.413,.18,.108],[.61,.393,.256,.218],
+    [.77,.381,.287,.285],[.97,.368,.294,.327],[1.16,.356,.282,.327],
+    [1.36,.346,.247,.283],[1.57,.329,.201,.210],[1.76,.310,.144,.120],[1.93,.285,.052,.04],[2,.274,.006,.003]];
+loft(hood.map(([x,y,w,h])=>[x,y-.012,w*1.05,.035+h*.12]),black,'dome');
+ellipsoid(.83,.45,0,.175,.165,.135,black);
+ellipsoid(1.08,.465,0,.146,.119,.130,paint(0x455048));
+ellipsoid(1.108,.556,0,.112,.102,.107,paint(0xa6a7a0,.18,.46));
+ellipsoid(1.165,.561,0,.075,.061,.104,paint(0x26373e,.48,.21));
+ellipsoid(1.55,.381,0,.18,.095,.15,black);
+const glass=new T.MeshPhysicalMaterial({color:0x807d6a,metalness:.40,roughness:.115,
+    transparent:true,opacity:.53,depthWrite:false,clearcoat:1,clearcoatRoughness:.075,envMapIntensity:1.75});
+const glazing=loft(hood,glass,'dome');glazing.castShadow=false;glazing.renderOrder=2;
+for(const side of [-1,1])line(hood.map(([x,y,w])=>[x,y,side*w]),.016,dark);
+function bow(x,y,w,h,r,mat){
+    line(Array.from({length:29},(_,i)=>{const a=(i/28-.5)*Math.PI;return [x,y+h*Math.cos(a),w*Math.sin(a)];}),r,mat);
+}
+bow(.61,.393,.258,.22,.022,grey);
+bow(.64,.391,.262,.227,.008,black);
+
+// Model the cambered airfoils, not flat extrusions. Each wing has a rounded
+// leading edge, a thin trailing edge and its own upper and lower paint masks.
+function foil(stations,side,skins){
+    const steps=20;
+    for(let face=0;face<2;face++){
+        const pos=[],idx=[],uv=[];
+        for(const [z,front,back,y,thick] of stations)for(let j=0;j<=steps;j++){
+            const t=(1-Math.cos(j/steps*Math.PI))/2,x=front+(back-front)*t;
+            const bulge=thick*Math.pow(Math.sin(Math.PI*t),.64)*(1.26-.66*t);
+            pos.push(x,y+(face?-.64:1)*bulge,side*z);
+            uv.push(norm(x,wingX),1-norm(z,wingZ));
+        }
+        for(let i=0;i<stations.length-1;i++)for(let j=0;j<steps;j++){
+            const a=i*(steps+1)+j,b=a+steps+1;
+            if((side>0)!==Boolean(face))idx.push(a,a+1,b,a+1,b+1,b);
+            else idx.push(a,b,a+1,a+1,b,b+1);
+        }
+        add(surface(pos,idx,uv),skins[face]);
+    }
+}
+
+for(const side of [-1,1]){
+    const skins=[coated(wingFinish(side,true)),coated(wingFinish(side,false))];
+    foil([[.19,1.48,-1.80,.10,.176],[.38,1.12,-1.67,.096,.137],[.55,.57,-1.62,.085,.097],
+        [.71,.20,-1.61,.071,.080],[1.14,-.235,-1.64,.058,.061],[1.66,-.731,-1.68,.047,.044],
+        [2.09,-1.16,-1.73,.038,.023],[2.12,-1.19,-1.71,.038,.004]],side,skins);
+    foil([[.23,-1.44,-2.61,.00,.075],[.46,-1.72,-2.67,-.013,.064],
+        [1.09,-2.30,-2.87,-.075,.026],[1.14,-2.35,-2.86,-.079,.004]],side,skins);
+    // Closed belly doors follow the intake fairing back into the fuselage.
+    const wt=z=>z*side;
+    line([[-1.06,-.294,wt(.264)],[-.82,-.37,wt(.287)],[-.19,-.439,wt(.304)],
+        [.19,-.459,wt(.294)],[.34,-.474,wt(.241)]],.010,seam);
+    for(let i=0;i<3;i++)ellipsoid(-.84+i*.38,-.403,wt(.267),.056,.018,.032,grey);
+    line([[-1.82,.038,wt(2.105)],[-1.10,.038,wt(2.105)]],.025,dark);
+    ellipsoid(-1.14,.047,wt(2.11),.058,.019,.027,side===1?red:paint(0x47796b));
+    const vf=panel([[-1.4,-.17],[-1.81,-.55],[-2.06,-.55],[-1.95,-.17]],.033,dark,'fin',side*.22);
+    vf.rotation.x=-side*.32;
+}
+const fin=panel([[-.79,.34],[-1.20,.50],[-1.94,1.45],[-2.32,1.43],[-2.25,.59],
+    [-2.56,.36],[-2.64,.28]],.082,grey,'fin',-.041,.018);
+const fg=fin.geometry, fp=fg.attributes.position, fn=fg.attributes.normal, fuv=fg.attributes.uv;
+fg.clearGroups();fin.material=[grey,coated(finFinish(1)),coated(finFinish(-1))];
+let last=-1;
+for(let i=0;i<fp.count;i+=3){
+    const n=fn.getZ(i),index=n>.8?1:n<-.8?2:0;
+    if(index!==last){fg.addGroup(i,0,index);last=index;}fg.groups[fg.groups.length-1].count+=3;
+    for(let j=i;j<i+3;j++)fuv.setXY(j,norm(fp.getX(j),finX),1-norm(fp.getY(j),finY));
+}
+ellipsoid(-1.59,.369,0,.97,.135,.16,dark);
+// Overlapping heat-stained petals taper into a recessed, dark exhaust.
+loft([[-3.10,.02,.218,.221],[-3.06,.02,.245,.246],[-2.83,.02,.297,.30],[-2.65,.02,.306,.292]],nozzle);
+loft([[-2.71,.02,.313,.299],[-2.65,.02,.311,.298]],alloy);
+ellipsoid(-3.067,.02,0,.018,.217,.217,intake);
+const metals=[0x675e55,0x73706c,0x625e61,0x7d7770].map(c=>paint(c,.81,.36));
+for(let n=0;n<16;n++){
+    const a=n*Math.PI/8,b=a+Math.PI/8;
+    const pt=(x,r,t)=>[x,.02+r*Math.cos(t),r*Math.sin(t)];
+    const verts=[pt(-3.076,.248,a+.033),pt(-3.076,.248,b-.036),pt(-2.744,.311,b+.018),
+        pt(-2.744,.311,a-.018),pt(-2.89,.294,(a+b)/2)];
+    const g=surface(verts.flat(),[0,1,4,1,2,4,2,3,4,3,0,4],Array(10).fill(0));
+    add(g,metals[n%4]);
+}
+
+window.renderBank=(i,count)=>{
+    jet.rotation.x=(i/count)*Math.PI*2;
+    renderer.render(scene,camera);
+    return renderer.domElement.toDataURL('image/png').split(',')[1];
+};
+</script>

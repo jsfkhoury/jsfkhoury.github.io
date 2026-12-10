@@ -1,0 +1,46 @@
+.turn-cell {
+    perspective: 5em;
+}
+
+.turn-drum {
+    position: relative;
+    display: block;
+    transform-style: preserve-3d;
+    transform-origin: center;
+}
+
+.turn-drum > span,
+.turn-drum::after {
+    display: block;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.turn-drum.turning::after {
+    content: attr(data-reverse);
+    position: absolute;
+    inset: 0;
+    text-align: center;
+    color: var(--navy);
+    transform: rotateX(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .turn-drum.turning {
+        animation: title-turn var(--letter-turn-time) linear;
+    }
+}
+
+/* Ease off the front, pass the colored reverse in 132ms, then settle. */
+@keyframes title-turn {
+    0% {
+        transform: rotateX(0deg);
+        animation-timing-function: ease-in;
+    }
+    35% { transform: rotateX(-90deg); }
+    55% {
+        transform: rotateX(-270deg);
+        animation-timing-function: ease-out;
+    }
+    100% { transform: rotateX(-360deg); }
+}

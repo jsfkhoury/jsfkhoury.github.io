@@ -1,51 +1,29 @@
 ---
 title: "Education"
-description: ""
+description: "Degrees and doctoral training in computer science, information systems, and cybersecurity."
+aliases: ["/education/page/1/"]
 ---
 
-<div style='text-align: justify; text-justify: inter-word;'>
+## Doctoral Studies {#doctorate}
 
-<br>
+- **Ph.D. in Computer Science**\
+  [Louisiana State University (LSU)](https://www.lsu.edu/)\
+  Baton Rouge, Louisiana, United States
+- **Doctoral training in Information Systems and Cybersecurity**\
+  [The University of Texas at San Antonio (UT San Antonio)](https://www.utsa.edu/)\
+  San Antonio, Texas, United States
 
-## Professional Training (Education)
+## Master’s Degrees {#masters}
 
----
+- **M.S. in Computer Science**\
+  [Louisiana State University (LSU)](https://www.lsu.edu/)\
+  Baton Rouge, Louisiana, United States
+- **M.S. in Computer Science**\
+  [American University of Beirut (AUB)](https://www.aub.edu.lb/)\
+  Beirut, Lebanon
 
-## Doctorate
+## Bachelor’s Degree {#bachelor}
 
-* **Ph.D. Degree in Computer Science** <br>
-<a href='https://www.lsu.edu/' target='_blank'>Louisiana State University (LSU)</a><br>
-Baton Rouge, Louisiana, United States
-
-<br>
-
-* **Ph.D. Training in Information Systems and Cybersecurity** <br>
-<a href='https://www.utsa.edu/' target='_blank'>The University of Texas at San Antonio (UT San Antonio)</a><br> 
-San Antonio, Texas, United States
-
-<br>
-
-## Masters
-
-* **M.S. Degree in Computer Science** <br>
-<a href='https://www.lsu.edu/' target='_blank'>Louisiana State University (LSU)</a><br>
-Baton Rouge, Louisiana, United States
-
-
-<br>
-
-* **M.S. Degree in Computer Science** <br>
-<a href='https://www.aub.edu.lb/' target='_blank'>American University of Beirut (AUB)</a><br>
-Beirut, Lebanon
-
-<br>
-
-## Bachelor
-
-* **B.S. Degree in Computer Science** <br>
-<a href='https://www.usek.edu.lb/' target='_blank'>Holy Spirit University of Kaslik (USEK)</a><br>
-Kaslik, Lebanon
-
----
-
-</div>
+- **B.S. in Computer Science**\
+  [Holy Spirit University of Kaslik (USEK)](https://www.usek.edu.lb/)\
+  Kaslik, Lebanon

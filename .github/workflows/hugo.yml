@@ -46,8 +46,16 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Install Node.js dependencies
         run: "[[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true"
+      # Writes obfuscated copies of the site's scripts to assets/js/dist. This must run before
+      # Hugo, which fingerprints the scripts it finds.
+      - name: Obfuscate site scripts
+        run: npm run obfuscate
       - name: Build with Hugo
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache

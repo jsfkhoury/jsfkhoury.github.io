@@ -1,0 +1,9 @@
+{{- /* data-atlas keeps the artwork off the network until the pass is visible. */ -}}
+{{- $atlas := resources.Get "flyover/f16-roll.webp" | fingerprint }}
+{{- /* The production build writes obfuscated copies to js/dist (npm run obfuscate); they are already
+       compact, and Hugo's minifier would only break them. Otherwise use the readable source. */ -}}
+{{- $flight := resources.Get "js/dist/f16-flyover.js" -}}
+{{- if not $flight }}{{ $flight = resources.Get "js/f16-flyover.js" | minify }}{{ end -}}
+{{- $flight = $flight | fingerprint }}
+<canvas class="f16-flyover" data-scene="planes" data-atlas="{{ $atlas.RelPermalink }}" aria-hidden="true"
+        data-script="{{ $flight.RelPermalink }}" data-integrity="{{ $flight.Data.Integrity }}"></canvas>

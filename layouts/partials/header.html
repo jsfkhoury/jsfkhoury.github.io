@@ -40,7 +40,7 @@
 {{- end }}
 
 <header class="header">
-    <nav class="nav">
+    <nav class="nav" aria-label="Main navigation">
         <div class="logo">
             {{- $label_text := (site.Params.label.text | default site.Title) }}
             {{- if site.Title }}
@@ -123,6 +123,12 @@
             </div>
         </div>
         {{- $currentPage := . }}
+        <button id="menu-toggle" type="button" aria-label="Site menu" aria-controls="menu" aria-expanded="false" hidden>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                <path class="menu-open-icon" d="M3 6h18M3 12h18M3 18h18"/>
+                <path class="menu-close-icon" d="m5 5 14 14M19 5 5 19"/>
+            </svg>
+        </button>
         <ul id="menu">
             {{- range site.Menus.main }}
             {{- $menu_item_url := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL) ) | absLangURL }}
@@ -130,6 +136,7 @@
             {{- $is_search := eq (site.GetPage .KeyName).Layout `search` }}
             <li>
                 <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
+                {{- if eq $menu_item_url $page_url }} aria-current="page"{{ end }}
                 {{- cond $is_search (" accesskey=/" | safeHTMLAttr) ("" | safeHTMLAttr ) }}>
                     <span {{- if eq $menu_item_url $page_url }} class="active" {{- end }}>
                         {{- .Pre }}

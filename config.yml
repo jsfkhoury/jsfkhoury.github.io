@@ -19,12 +19,9 @@ menu:
     - name: Teaching
       url: /teaching/
       weight: 4
-    - name: Service
+    - name: Services
       url: /service/
       weight: 5
-    - name: Visibility
-      url: /visibility/
-      weight: 6
 
 taxonomies:
     tag: tags
@@ -51,20 +48,20 @@ params:
     UseHugoToc: true
     comments: false
     math: true
+    # Both true: every visit opens with the flyover, then the duck takes its place.
+    # Enable only one to pin it, or neither for a text-only Research heading.
+    enableDuckDuel: true
+    enableF16Flyover: true
     GoogleAnalyticsID: "G-XXL91JDN63"
     profileMode:
           enabled: true
           title: Joseph Khoury, Ph.D.
           
-          subtitle: "<div style='text-align: justify; text-justify: inter-word;'>
-          
-          I am a tenure-track Assistant Professor of Cybersecurity at the <a href='https://www.lsu.edu/eng/cse/' target='_blank'><strong>Division of Computer Science and Engineering (CSE)</strong></a> at <a href='https://www.lsu.edu/' target='_blank'><strong>Louisiana State University (LSU)</strong></a>.
+          subtitle: >-
+            Tenure-track Assistant Professor of Cybersecurity<br>
+            Computer Science, <a href="https://www.lsu.edu/" target="_blank" rel="noopener"><strong>LSU</strong></a>
 
-          <br><br>
-          
-          I conduct research at the intersection of Cybersecurity and Artificial Intelligence (AI). </div>"
-
-          imageUrl: "/Joseph.jpg"
+          imageUrl: "/joseph-portrait.jpg"
           imageWidth: 200
           imageHeight: 200
           
@@ -78,14 +75,11 @@ params:
               url: teaching/
             - name: Services
               url: service/
-            - name: Visibility
-              url: visibility/
 
-    
     socialIcons:
         - name: Google Scholar
           url: https://scholar.google.com/citations?hl=en&user=pupjXigAAAAJ&view_op=list_works&sortby=pubdate
-        - name: linkedin
+        - name: LinkedIn
           url: https://www.linkedin.com/in/joseph-khoury-ph-d-313a55125/
         - name: ORCID
           url: https://orcid.org/0000-0002-6219-2875

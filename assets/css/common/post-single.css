@@ -342,11 +342,11 @@
 }
 
 .post-tags a:hover {
-    background: var(--lightpurple);
+    background: var(--navy-light);
 }
 
 .paginav a:hover {
-    background: var(--lightpurple);
+    background: var(--navy-light);
 }
 
 .share-buttons {

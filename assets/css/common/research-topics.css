@@ -1,0 +1,135 @@
+.profile_inner:has(.research-topics) {
+    width: 100%;
+    min-width: 0;
+}
+
+.research-topics {
+    --topics-gap: 2rem;
+    position: relative;
+    margin: var(--topics-gap) auto;
+    color: var(--primary);
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .research-topics {
+        --topics-gap: 1.5rem;
+    }
+}
+
+.f16-flyover {
+    display: none;
+    pointer-events: none;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .f16-flyover:not([hidden]) {
+        display: block;
+        position: absolute;
+        left: 0;
+        /* Fly in the existing gap between the affiliation and the label. */
+        bottom: calc(50% + .4rem);
+        width: 100%;
+        height: calc(var(--topics-gap) + 50% - .55rem);
+    }
+}
+
+.topics-heading-row {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+}
+
+/* Either scene occupies the original duck row, even after the planes exit. */
+.topics-heading-row[data-scene-slot] {
+    --heading-offset: 19px;
+    position: relative;
+    display: inline-grid;
+    width: min(100%, 240px);
+    aspect-ratio: 240 / 62;
+    vertical-align: middle;
+}
+
+.topics-heading-row[data-scene-slot] > h2 {
+    grid-area: 1 / 1;
+    justify-self: center;
+}
+
+#topics-heading {
+    transform: translateY(var(--heading-offset, 5px));
+    color: var(--secondary);
+    font: 500 0.65rem/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.topics-display {
+    min-height: 1.5em;
+    font: 500 clamp(0.9375rem, 3.7vw, 1.125rem)/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.flip-word, .flip-word > span {
+    display: inline-block;
+}
+
+.flip-word {
+    white-space: nowrap;
+}
+
+.topics-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.25em 1em;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9375rem;
+}
+
+/* Keep the settled topic names available without announcing scrambled letters. */
+.research-topics.is-cycling .topics-list,
+.flip-title.is-cycling > .flip-title-source {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Reveal the incoming topic with its turns, not all at once before them. */
+    .topics-display .turning > span {
+        animation: inherit;
+        animation-name: topic-front-ink;
+        animation-fill-mode: backwards;
+    }
+
+    .flip-word .flipping {
+        position: relative;
+        color: transparent;
+    }
+
+    /* Draw random glyphs over the real letter's footprint so serif titles
+       don't change width or wrap mid-animation. */
+    .flip-word .flipping::after {
+        content: attr(data-glyph);
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        text-align: center;
+        color: var(--navy);
+        animation: topic-flip 140ms ease-out infinite;
+        animation-delay: inherit;
+    }
+}
+
+@keyframes topic-front-ink {
+    from { opacity: 0; }
+    20%, 100% { opacity: 1; }
+}
+
+@keyframes topic-flip {
+    from { transform: perspective(4em) rotateX(-62deg); }
+    to { transform: perspective(4em) rotateX(0deg); }
+}

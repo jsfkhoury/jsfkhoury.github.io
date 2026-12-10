@@ -1,0 +1,10 @@
+{{- with . }}
+<nav class="profile-links" aria-label="Professional profiles">
+    {{- range . }}
+    <a href="{{ trim .url " " }}" target="_blank" rel="noopener noreferrer me">
+        <span aria-hidden="true">{{ partial "svg.html" . }}</span>
+        {{ .title | default .name }}
+    </a>
+    {{- end }}
+</nav>
+{{- end }}
