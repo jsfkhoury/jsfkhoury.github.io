@@ -8,6 +8,10 @@ import os
 from playwright.async_api import async_playwright
 
 BASE = os.getenv("SITE_URL", "http://localhost:1313").rstrip("/")
+# The visible topic, without the random letter shown mid-flip.
+FRONT = """el => [...el.querySelectorAll('.flip-word')].map(word =>
+    [...word.querySelectorAll('.turn-drum > span')].map(letter => letter.textContent).join('')
+).join(' ')"""
 
 
 async def check_page(browser, slug, heading):
@@ -40,19 +44,21 @@ async def check_page(browser, slug, heading):
         display = p.locator(".topics-display" if not slug else "main .flip-title [data-flip-display]").first
         await p.wait_for_function("window.interrupted")
         if slug:
-            assert await display.text_content() == heading
+            assert await display.evaluate(FRONT) == heading
             n = len(heading.replace(" ", ""))
             await p.wait_for_function("n=>window.turnStarts>=2*n", arg=n, timeout=8000)
         else:
-            await p.wait_for_function("document.querySelector('.topics-display').textContent==='Cybersecurity'",
-                                      timeout=6500)
+            await p.wait_for_function(
+                f"() => {{ const el = document.querySelector('.topics-display'); return !!el && ({FRONT})(el) === 'Cybersecurity'; }}",
+                timeout=6500)
             duck = p.locator(".duck-duel")
             await duck.wait_for(state="attached")
             if await duck.count():
                 assert await duck.get_attribute("data-entry") == "waiting"
                 release.set()
                 await p.wait_for_selector(".duck-say[data-state=in]", state="attached", timeout=25000)
-            await p.wait_for_function("document.querySelector('.topics-display').textContent.includes('Artificial Intelligence')")
+            await p.wait_for_function(
+                f"() => ({FRONT})(document.querySelector('.topics-display')).includes('Artificial Intelligence')")
         await p.emulate_media(reduced_motion="reduce")
         await display.wait_for(state="hidden")
         await p.emulate_media(reduced_motion="no-preference")

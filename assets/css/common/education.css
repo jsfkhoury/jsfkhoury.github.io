@@ -3,12 +3,21 @@ body:has(.education-page, .publications-page, .teaching-page, .service-page) > .
     position: sticky;
     top: 0;
     z-index: 10;
+    background: var(--theme);
+}
+
+body:has(.education-page, .publications-page, .teaching-page, .service-page) > .header::after {
+    content: "";
+    display: block;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--navy-mid), transparent);
 }
 
 body:has(.education-page, .publications-page, .teaching-page, .service-page) .nav {
     position: static;
     box-shadow: none;
-    border-bottom: 1px solid var(--tertiary);
+    border-bottom: 0;
+    background: transparent;
 }
 
 .main:has(> .education-page, > .teaching-page, > .service-page),

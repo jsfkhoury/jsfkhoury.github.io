@@ -11,7 +11,7 @@ description: ""
 
 ---
 
-Check my publications at my <a href='https://scholar.google.com/citations?hl=en&user=pupjXigAAAAJ&view_op=list_works&sortby=pubdate' target='_blank'>Google Scholar Profile</a> 
+See my publications on <a href='https://scholar.google.com/citations?hl=en&user=pupjXigAAAAJ&view_op=list_works&sortby=pubdate' target='_blank'>Google Scholar</a>. 
 
 ---
 

@@ -1,3 +1,15 @@
+/* Text cannot be selected. The page can scroll vertically, but it cannot be dragged
+   sideways or pulled past the left and right edges. Zoom is blocked separately. */
+html,
+body {
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+}
+
 .main {
     position: relative;
     min-height: calc(100vh - var(--header-height) - var(--footer-height));

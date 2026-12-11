@@ -1,28 +1,43 @@
 .turn-cell {
+    position: relative;
     perspective: 5em;
 }
 
 .turn-drum {
     position: relative;
     display: block;
+    -webkit-transform-style: preserve-3d;
     transform-style: preserve-3d;
     transform-origin: center;
 }
 
-.turn-drum > span,
-.turn-drum::after {
+/* Safari does not paint a back face made with ::after. The random letter sits beside the
+   turning letter, flat, and shows while that letter is edge-on. */
+.turn-drum > span {
     display: block;
+    transform: translateZ(1px);
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
 }
 
-.turn-drum.turning::after {
-    content: attr(data-reverse);
+.turn-back {
     position: absolute;
     inset: 0;
     text-align: center;
     color: var(--navy);
-    transform: rotateX(180deg);
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .turn-cell:has(.turning) > .turn-back {
+        animation: turn-back-ink var(--letter-turn-time) linear;
+    }
+}
+
+@keyframes turn-back-ink {
+    0%, 28% { opacity: 0; }
+    40%, 52% { opacity: 1; }
+    64%, 100% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -1,0 +1,1 @@
+(()=>{const e=e=>e.preventDefault();for(const t of["gesturestart","gesturechange","gestureend"])addEventListener(t,e,{passive:!1});addEventListener("wheel",e=>{e.ctrlKey&&e.preventDefault()},{passive:!1}),addEventListener("touchmove",e=>{e.touches.length>1&&e.preventDefault()},{passive:!1})})()

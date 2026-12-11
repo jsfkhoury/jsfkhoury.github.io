@@ -13,7 +13,7 @@ import JavaScriptObfuscator from 'javascript-obfuscator';
 const source = new URL('../assets/js/', import.meta.url).pathname;
 const output = join(source, 'dist');
 // Third-party files (the theme's search and highlighting) are already public libraries. Only ours.
-const ours = ['duck-duel.js', 'f16-flyover.js', 'glyph-loop.js', 'research-scene.js'];
+const ours = ['duck-duel.js', 'f16-flyover.js', 'glyph-loop.js', 'home-lock.js', 'research-scene.js'];
 
 // Kept light enough for the animation loops: no control-flow flattening or dead code, which slow
 // the per-frame drawing. Names become opaque and every string is moved into an encoded table.

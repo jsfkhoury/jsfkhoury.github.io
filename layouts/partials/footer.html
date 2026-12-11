@@ -1,19 +1,22 @@
-{{- if not (.Param "hideFooter") }}
 <footer class="footer">
-    {{- if site.Copyright }}
-    <span>{{ site.Copyright | markdownify }}</span>
-    {{- else }}
-    &copy; {{ now.Year }} {{ site.Title }}
-    {{- end }}
-    <span>
-    &middot;  powered by 
-        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
-        <a href="https://github.com/pmichaillat/pmichaillat.github.io/" rel="noopener" target="_blank">a modified version</a>
-         of 
-        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
-    </span>
+    <span class="footer-name">Joseph Khoury</span>
+    <span class="footer-updated">Last updated: December, 2026</span>
 </footer>
-{{- end }}
+
+<div class="more-below" aria-hidden="true"><span class="more-below-mark"></span></div>
+<script>
+    (() => {
+        const cue = document.querySelector('.more-below');
+        if (!cue || document.querySelector('.profile')) return;
+        const update = () => {
+            const remaining = document.documentElement.scrollHeight - window.scrollY - window.innerHeight;
+            cue.classList.toggle('is-on', remaining > 48);
+        };
+        update();
+        addEventListener('scroll', update, {passive: true});
+        addEventListener('resize', update);
+    })();
+</script>
 
 {{- if (not site.Params.disableScrollToTop) }}
 <a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">

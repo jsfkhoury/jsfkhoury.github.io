@@ -1,17 +1,18 @@
 .nav {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    margin-inline-start: auto;
-    margin-inline-end: auto;
-    line-height: var(--header-height);
-    background: var(--code-bg);
+    margin-inline: auto;
+    padding: 0.95rem max(var(--gap), calc((100% - var(--main-width)) / 2));
+    line-height: 1.2;
+    background: var(--theme);
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     z-index: 1000;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: none;
 }
 
 .nav a {
@@ -21,7 +22,8 @@
 .logo,
 #menu {
     display: flex;
-    margin: auto var(--gap);
+    align-items: center;
+    margin: 0;
 }
 
 .logo {
@@ -29,8 +31,11 @@
 }
 
 .logo a {
-    font-size: 20px;
-    font-weight: var(--semibold);
+    color: var(--primary);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    letter-spacing: -0.03em;
 }
 
 .logo a img, .logo a svg {
@@ -57,22 +62,33 @@ body:not(.dark) #sun {
 }
 
 #menu {
+    gap: 1.35rem;
     list-style: none;
     word-break: keep-all;
     white-space: nowrap;
 }
 
 #menu li + li {
-    margin-inline-start: var(--gap);
+    margin: 0;
 }
 
 #menu a {
-    font-size: 18px;
+    color: var(--secondary);
+    font-size: 0.84rem;
     font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+#menu a:is(:hover, :focus-visible) {
+    color: var(--primary);
 }
 
 #menu .active {
-    border-bottom: 2px solid var(--gray);
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-color: var(--navy);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
 }
 
 .lang-switch li,
@@ -149,6 +165,6 @@ body:not(.dark) #sun {
     }
 
     #menu a:is(:hover, :focus-visible) {
-        background: var(--code-bg);
+        background: var(--navy-light);
     }
 }

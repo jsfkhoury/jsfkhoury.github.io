@@ -5,16 +5,23 @@
 }
 
 .footer {
+    max-width: calc(var(--main-width) + var(--gap) * 2);
     margin: auto;
-    padding: calc((var(--footer-height) - var(--gap)) / 2) var(--gap);
+    padding: 1.5rem var(--gap) 1.75rem;
     text-align: center;
-    line-height: 20px;
-    background: var(--code-bg);
+    line-height: 1.4;
+    background: transparent;
 }
 
 .footer span {
+    display: block;
     margin-inline-start: 1px;
     margin-inline-end: 1px;
+}
+
+.footer-updated {
+    margin-top: 0.2rem;
+    font-size: 0.85em;
 }
 
 .footer span:last-child {
@@ -27,6 +34,47 @@
 
 .footer a:hover {
     border-bottom: 2px solid var(--gray);
+}
+
+/* Soften the cut at the bottom of the screen, and point down while more remains. */
+.more-below {
+    position: fixed;
+    z-index: 8;
+    inset-inline: 0;
+    bottom: 0;
+    height: 4.75rem;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent, var(--theme) 72%);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s;
+}
+
+.more-below.is-on {
+    opacity: 1;
+    visibility: visible;
+}
+
+.more-below-mark {
+    position: absolute;
+    left: 50%;
+    bottom: 0.7rem;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 1.5px solid var(--navy);
+    border-bottom: 1.5px solid var(--navy);
+    transform: translateX(-50%) rotate(45deg);
+    opacity: 0.85;
+}
+
+body:has(.profile) .more-below {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .more-below {
+        transition: none;
+    }
 }
 
 .top-link {

@@ -82,9 +82,11 @@ function buildTurnDrums(display, text) {
             drum.className = 'turn-drum';
             const front = document.createElement('span');
             front.textContent = char;
+            const back = document.createElement('span');
+            back.className = 'turn-back';
             drum.append(front);
             drums.push(drum);
-            cell.append(drum);
+            cell.append(drum, back);
             group.append(cell);
         }
     }
@@ -111,8 +113,10 @@ function startLetterTurns(root, display, texts) {
             const front = drum.firstChild.textContent;
             const pool = /[ilIjtf1]/.test(front) ? 'il1|' : /[A-Z0-9]/.test(front) ? 'ABCDEFGHKNPRST023579' : 'abcdehknopqsuvxz';
             const choices = pool.replace(front, '');
-            drum.dataset.reverse = choices[Math.floor(Math.random() * choices.length)];
-            drum.style.animationDelay = `${slot * staggerMs}ms`;
+            const delay = `${slot * staggerMs}ms`;
+            drum.nextElementSibling.textContent = choices[Math.floor(Math.random() * choices.length)];
+            drum.nextElementSibling.style.animationDelay = delay;
+            drum.style.animationDelay = delay;
             drum.classList.add('turning');
         });
         // A canceled or skipped CSS animation need not emit animationend.
