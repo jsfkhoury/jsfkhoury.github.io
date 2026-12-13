@@ -53,13 +53,6 @@ See my publications on <a href='https://scholar.google.com/citations?hl=en&user=
 
 * **[IEEE/IFIP NOMS '25]** Aleksandar Avdalovic, <u>Joseph Khoury</u>, Ahmad F. Taha, Elias Bou-Harb. **"Enhancing Network Security Management in Water Systems using FM-based Attack Attribution"**. *IEEE/IFIP Network Operations and Management Symposium (NOMS) 2025*.
 
-<br>
-
-* **[IEEE TDSC '25]** Sadegh Torabi, Dorde Klisura, <u>Joseph Khoury</u>, Elias Bou-Harb, Chadi Assi, Mourad Debbabi. **"Internet-Wide Analysis, Characterization, and Family Attribution of IoT Malware: A Comprehensive Longitudinal Study"**. *IEEE Transactions on Dependable and Secure Computing (TDSC) 2025*.
-
-<br>
-
-* **[IEEE IoT Mag '25]** <u>Joseph Khoury</u>, Christelle Nader, Morteza Safaei Pour, Elias Bou-Harb. **"An Internet-Scale Data-Driven Approach for Exploring Cyber Threats Amid Global Conflicts"**. *IEEE Internet of Things (IoT) Magazine 2025*.
 
 <br>
 
